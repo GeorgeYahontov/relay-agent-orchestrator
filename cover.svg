@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 270" width="1080" height="270">
+<rect width="1080" height="270" rx="22" fill="#10191e"/>
+<g font-family="Verdana, sans-serif" fill="#f3fffc">
+<text x="52" y="58" fill="#86e5c6" font-size="16" letter-spacing="4">AGENT ORCHESTRATION</text>
+<text x="46" y="156" font-size="100" font-weight="bold" letter-spacing="-6">Relay</text>
+<text x="52" y="221" font-size="22">Every handoff leaves a trace.</text>
+<g fill="none" stroke="#86e5c6" stroke-width="3"><path d="M554 135H700C766 135 725 68 789 68H840"/><path stroke="#ffc580" d="M700 135C766 135 725 202 789 202H840"/></g>
+<circle cx="554" cy="135" r="10" fill="#86e5c6"/><rect x="629" y="107" width="56" height="56" rx="12" fill="#25403f" stroke="#86e5c6" transform="rotate(45 657 135)"/>
+<g font-size="19" text-anchor="middle"><text x="657" y="142">?</text>
+<rect x="825" y="40" width="204" height="56" rx="28" fill="#86e5c6"/><text x="927" y="75" fill="#10191e">Draft reply</text>
+<rect x="825" y="174" width="204" height="56" rx="28" fill="#ffc580"/><text x="927" y="209" fill="#10191e">Human review</text></g></g></svg>

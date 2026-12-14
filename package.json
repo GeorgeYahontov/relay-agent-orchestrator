@@ -1,0 +1,11 @@
+{
+  "name": "relay-agent-orchestrator",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "test": "node --test relay.test.ts",
+    "demo": "node demo.ts",
+    "evaluate": "node evaluate.ts"
+  }
+}

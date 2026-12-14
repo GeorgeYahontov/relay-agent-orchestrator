@@ -1,0 +1,26 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Relay · George Yahontov</title>
+<style>
+*{box-sizing:border-box}body{background:#10191e;color:#eff5f3;font:17px/1.55 system-ui;margin:6vw auto;padding:0 5%;max-width:1150px}header,small{font:13px monospace;color:#86e5c6;letter-spacing:1px;text-transform:uppercase}header{border-bottom:1px solid #385055;padding-bottom:20px}h1{font-size:clamp(34px,5vw,62px);line-height:1.08;letter-spacing:-.04em;margin-bottom:12px}p{color:#b7c9cf}main{display:grid;grid-template-columns:4fr 5fr;gap:26px;margin:40px 0}button,article{background:#19282f;border:1px solid #30444c;border-radius:12px;color:inherit;text-align:left;padding:18px}button{width:100%;margin-bottom:8px;font:inherit;cursor:pointer}button[aria-pressed=true],button:hover{border-color:#86e5c6;background:#193b38}article{padding:30px}li{padding:10px 0;font:15px/1.6 monospace;overflow-wrap:anywhere}ol{padding-left:25px;margin-bottom:36px}h2{margin:8px 0;font-size:23px}a{color:#86e5c6}@media(max-width:720px){main{grid-template-columns:1fr}}
+button small{display:block;margin-bottom:7px;font-size:11px}article{align-self:start;position:sticky;top:16px}article[data-state=review] #status{color:#ffc580}body{background:radial-gradient(ellipse at 85% 0%,#193739,transparent 50%),#10191e}button:focus-visible{outline:3px solid #ffc580} @media(max-width:720px){article{grid-row:1;position:static}main{gap:12px}button{padding:12px}article{padding:18px}}</style>
+<header>George Yahontov &nbsp; / &nbsp; Relay &nbsp; 01</header>
+<h1>When should a bot step aside?</h1>
+<p>Pick a support ticket to replay its decision. Synthetic records · <span id=mode></span> · No messages sent</p>
+<main><nav></nav><article aria-live=polite><small>Decision trace</small><ol></ol><small id=status></small><h2></h2><p id=reason></p></article></main>
+<a href="https://github.com/GeorgeYahontov/relay-agent-orchestrator">Source code ↗</a> &nbsp; <a href="https://www.linkedin.com/in/george-yahontov-128562198/">LinkedIn ↗</a>
+<script>
+const data=/*DATA*/,q=s=>document.querySelector(s)
+q("#mode").textContent=data[0].mode==="rules"?"Rule-based replay":"Local model replay"
+data.forEach((d,i)=>{
+ const b=document.createElement("button")
+ b.textContent=d.ticket; const tag=document.createElement("small");tag.textContent="TICKET  /  0"+(i+1); b.prepend(tag)
+ q("nav").append(b)
+ b.onclick=()=>{
+ document.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)))
+ q("ol").replaceChildren(...(d.trace.length?d.trace:["Intake → no verified route"]).map(t=>{const li=document.createElement("li");li.textContent=t;return li}))
+ q("article").dataset.state=d.status; q("#status").textContent={draft:"Draft reply",review:"Human review",clarify:"Ask for details"}[d.status]
+ q("h2").textContent=d.draft
+ q("#reason").textContent={draft:"Only the selected record can populate the reply.",review:"The workflow stops here. An operator must investigate.",clarify:"No lookup runs without an order number."}[d.status]
+ }
+ if(!i)b.click()
+})
+</script></html>
